@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SocialSwapEscrow — Secure Social Account & Digital Asset Escrow</title>
+  <meta name="description" content="SocialSwapEscrow helps buyers and sellers complete social account, website, service, and digital asset deals safely with milestone-based escrow protection." />
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&f[]=cabinet-grotesk@500,700,800&display=swap" rel="stylesheet" />
+  <style>
+    :root,[data-theme="light"] {
+      --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+      --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+      --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+      --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
+      --text-2xl: clamp(2rem, 1.2rem + 2.5vw, 3.5rem);
+      --space-1: .25rem; --space-2: .5rem; --space-3: .75rem; --space-4: 1rem; --space-5: 1.25rem; --space-6: 1.5rem; --space-8: 2rem; --space-10: 2.5rem; --space-12: 3rem; --space-16: 4rem; --space-20: 5rem; --space-24: 6rem;
+      --color-bg:#f7f6f2; --color-surface:#f9f8f5; --color-surface-2:#fbfbf9; --color-surface-offset:#f3f0ec; --color-surface-offset-2:#edeae5; --color-divider:#dcd9d5; --color-border:#d4d1ca;
+      --color-text:#28251d; --color-text-muted:#6f6d67; --color-text-faint:#9d9b95; --color-text-inverse:#f9f8f4;
+      --color-primary:#0a6c74; --color-primary-hover:#0c4e54; --color-primary-active:#0f3638; --color-primary-highlight:#d8e8e6;
+      --color-success:#437a22; --color-warning:#964219; --color-error:#a12c7b;
+      --radius-sm:.375rem; --radius-md:.65rem; --radius-lg:1rem; --radius-xl:1.5rem; --radius-full:9999px;
+      --shadow-sm:0 1px 2px oklch(0.2 0.01 80 / 0.06); --shadow-md:0 8px 24px oklch(0.2 0.01 80 / 0.08); --shadow-lg:0 18px 40px oklch(0.2 0.01 80 / 0.12);
+      --transition:180ms cubic-bezier(0.16,1,0.3,1);
+      --font-body:'Satoshi', 'Inter', sans-serif;
+      --font-display:'Cabinet Grotesk', 'Satoshi', sans-serif;
+      --content:1200px;
+    }
+    [data-theme="dark"] {
+      --color-bg:#171614; --color-surface:#1c1b19; --color-surface-2:#201f1d; --color-surface-offset:#1d1c1a; --color-surface-offset-2:#22211f; --color-divider:#262523; --color-border:#393836;
+      --color-text:#cdccca; --color-text-muted:#a3a29d; --color-text-faint:#6d6c68; --color-text-inverse:#2b2a28;
+      --color-primary:#4f98a3; --color-primary-hover:#227f8b; --color-primary-active:#1a626b; --color-primary-highlight:#243335;
+      --shadow-sm:0 1px 2px oklch(0 0 0 / .2); --shadow-md:0 8px 24px oklch(0 0 0 / .3); --shadow-lg:0 18px 40px oklch(0 0 0 / .4);
+    }
+    *,:before,:after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+    body{min-height:100vh;font-family:var(--font-body);font-size:var(--text-base);line-height:1.6;background:var(--color-bg);color:var(--color-text)}
+    img,svg{display:block;max-width:100%;height:auto}
+    a{color:inherit;text-decoration:none}
+    button,input,select{font:inherit;color:inherit}
+    button{cursor:pointer;border:none;background:none}
+    :focus-visible{outline:2px solid var(--color-primary);outline-offset:3px;border-radius:var(--radius-sm)}
+    .skip-link{position:absolute;left:-9999px;top:0}.skip-link:focus{left:1rem;top:1rem;background:var(--color-surface);padding:.75rem 1rem;z-index:1000;border-radius:var(--radius-md)}
+    .container{width:min(calc(100% - 2rem),var(--content));margin-inline:auto}
+    .section{padding-block:clamp(var(--space-12),8vw,var(--space-24))}
+    .eyebrow{display:inline-flex;align-items:center;gap:.55rem;padding:.45rem .85rem;border-radius:var(--radius-full);background:var(--color-primary-highlight);color:var(--color-primary);font-size:var(--text-xs);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+    .muted{color:var(--color-text-muted)}
+    .site-header{position:sticky;top:0;z-index:20;backdrop-filter:blur(16px);background:color-mix(in oklab,var(--color-bg) 82%, transparent);border-bottom:1px solid color-mix(in oklab,var(--color-text) 10%, transparent)}
+    .header-row{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);padding:1rem 0}
+    .logo{display:flex;align-items:center;gap:.85rem;font-weight:800}
+    .logo-mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--color-primary),color-mix(in oklab,var(--color-primary) 40%, white));display:grid;place-items:center;color:white;box-shadow:var(--shadow-sm)}
+    .logo-text strong{display:block;font-family:var(--font-display);font-size:1.02rem;line-height:1}
+    .logo-text span{display:block;font-size:var(--text-xs);color:var(--color-text-muted)}
+    .nav{display:flex;align-items:center;gap:1.1rem}
+    .nav a{font-size:var(--text-sm);color:var(--color-text-muted)}
+    .nav a:hover{color:var(--color-text)}
+    .actions{display:flex;align-items:center;gap:.75rem}
+    .theme-toggle,.ghost-btn,.primary-btn,.secondary-btn{min-height:44px;padding:.85rem 1.1rem;border-radius:var(--radius-full);transition:all var(--transition)}
+    .theme-toggle,.ghost-btn{border:1px solid color-mix(in oklab,var(--color-text) 12%, transparent);background:var(--color-surface)}
+    .primary-btn{background:var(--color-primary);color:var(--color-text-inverse);box-shadow:var(--shadow-md);font-weight:700}
+    .primary-btn:hover{background:var(--color-primary-hover);transform:translateY(-1px)}
+    .secondary-btn{background:var(--color-surface);border:1px solid color-mix(in oklab,var(--color-text) 12%, transparent);font-weight:700}
+    .hero{padding-top:clamp(var(--space-12),10vw,var(--space-24));position:relative;overflow:hidden}
+    .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(var(--space-8),5vw,var(--space-16));align-items:center}
+    h1{font-family:var(--font-display);font-size:clamp(2.5rem,5vw,5.5rem);line-height:0.95;letter-spacing:-.04em;max-width:10ch}
+    .hero p{margin-top:var(--space-5);max-width:62ch;color:var(--color-text-muted)}
+    .hero-cta{display:flex;flex-wrap:wrap;gap:1rem;margin-top:var(--space-8)}
+    .hero-card{background:linear-gradient(180deg,var(--color-surface),var(--color-surface-2));border:1px solid color-mix(in oklab,var(--color-text) 10%, transparent);border-radius:var(--radius-xl);padding:var(--space-6);box-shadow:var(--shadow-lg);position:relative}
+    .glow{position:absolute;inset:auto -80px -80px auto;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle, color-mix(in oklab,var(--color-primary) 20%, transparent), transparent 70%);pointer-events:none}
+    .deal-widget{display:grid;gap:1rem}
+    .input-shell{display:grid;gap:.55rem}
+    .input-shell label{font-size:var(--text-xs);text-transform:uppercase;letter-spacing:.08em;color:var(--color-text-muted);font-weight:700}
+    .field{background:var(--color-bg);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:1rem 1rem;min-height:56px;width:100%}
+    .amount-row{display:grid;grid-template-columns:1fr auto;gap:.75rem}
+    .stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-top:var(--space-5)}
+    .stat{background:var(--color-surface-offset);border-radius:var(--radius-lg);padding:1rem;border:1px solid color-mix(in oklab,var(--color-text) 8%, transparent)}
+    .stat strong{font-family:var(--font-display);font-size:1.35rem;display:block}
+    .strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:var(--space-12)}
+    .strip .pill{padding:1rem 1.1rem;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid color-mix(in oklab,var(--color-text) 10%, transparent);font-size:var(--text-sm);font-weight:600;color:var(--color-text-muted)}
+    .section-head{display:flex;justify-content:space-between;gap:var(--space-6);align-items:end;margin-bottom:var(--space-8)}
+    .section-head h2{font-family:var(--font-display);font-size:var(--text-2xl);line-height:1;letter-spacing:-.03em;max-width:12ch}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+    .feature-card,.service-card,.step-card,.testimonial{background:var(--color-surface);border-radius:var(--radius-xl);padding:1.35rem;border:1px solid color-mix(in oklab,var(--color-text) 10%, transparent);box-shadow:var(--shadow-sm)}
+    .feature-card:nth-child(2){transform:translateY(1.25rem)}
+    .icon-box{width:52px;height:52px;border-radius:16px;background:var(--color-primary-highlight);display:grid;place-items:center;color:var(--color-primary);margin-bottom:1rem}
+    .feature-card h3,.service-card h3,.step-card h3,.testimonial h3{font-size:1.1rem;line-height:1.2;margin-bottom:.55rem}
+    .process{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+    .step-num{font-family:var(--font-display);font-size:2rem;color:var(--color-primary);margin-bottom:.75rem}
+    .service-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:1.25rem;align-items:stretch}
+    .service-lead{background:linear-gradient(145deg,var(--color-primary),var(--color-primary-hover));color:var(--color-text-inverse);padding:clamp(1.5rem,4vw,2.5rem);border-radius:var(--radius-xl);display:flex;flex-direction:column;justify-content:space-between;min-height:100%}
+    .service-list{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+    .metric-band{background:var(--color-surface-offset);border-block:1px solid color-mix(in oklab,var(--color-text) 10%, transparent)}
+    .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;padding:1.25rem 0}
+    .metric strong{display:block;font-family:var(--font-display);font-size:2rem;line-height:1}
+    .cta-panel{background:linear-gradient(180deg,var(--color-surface),var(--color-surface-offset));border:1px solid color-mix(in oklab,var(--color-text) 10%, transparent);border-radius:calc(var(--radius-xl) + .25rem);padding:clamp(1.5rem,4vw,3rem);display:grid;grid-template-columns:1.1fr .9fr;gap:var(--space-8);align-items:center}
+    .list{display:grid;gap:.8rem}
+    .list li{display:flex;gap:.7rem;align-items:flex-start;color:var(--color-text-muted)}
+    .dot{width:10px;height:10px;border-radius:50%;background:var(--color-primary);margin-top:.55rem;flex:0 0 auto}
+    footer{padding:var(--space-12) 0;border-top:1px solid color-mix(in oklab,var(--color-text) 10%, transparent)}
+    .footer-grid{display:grid;grid-template-columns:1.1fr .7fr .7fr;gap:var(--space-8)}
+    .footer-grid ul{list-style:none;display:grid;gap:.7rem}
+    .footer-grid a{color:var(--color-text-muted)}
+    .footer-grid a:hover{color:var(--color-text)}
+    @media (max-width: 980px){
+      .hero-grid,.service-layout,.cta-panel,.footer-grid{grid-template-columns:1fr}
+      .grid-3,.process,.metrics,.strip,.stat-row,.service-list{grid-template-columns:repeat(2,1fr)}
+      .nav{display:none}
+      h1{max-width:12ch}
+      .feature-card:nth-child(2){transform:none}
+    }
+    @media (max-width: 640px){
+      .grid-3,.process,.metrics,.strip,.stat-row,.service-list,.amount-row{grid-template-columns:1fr}
+      .header-row{align-items:flex-start;flex-wrap:wrap}
+      .actions{width:100%;justify-content:space-between}
+      .hero-cta{flex-direction:column}
+      .primary-btn,.secondary-btn,.ghost-btn{width:100%;text-align:center}
+      .section-head{align-items:flex-start;flex-direction:column}
+    }
+    @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto !important;transition:none !important}}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="logo" href="#top" aria-label="SocialSwapEscrow home">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 7h10v10H7z"></path>
+            <path d="M4 12h3M17 12h3M12 4v3M12 17v3"></path>
+          </svg>
+        </span>
+        <span class="logo-text"><strong>SocialSwapEscrow</strong><span>Protected swaps for digital deals</span></span>
+      </a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#features">Features</a>
+        <a href="#process">How it works</a>
+        <a href="#services">Use cases</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="actions">
+        <button class="theme-toggle" data-theme-toggle aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <a class="ghost-btn" href="#process">See process</a>
+        <a class="primary-btn" href="#contact">Start escrow</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Escrow for social and digital transactions</span>
+          <h1>Buy or sell online without trusting a stranger.</h1>
+          <p>SocialSwapEscrow is a polished escrow-style landing site built around safe account transfers, digital asset deals, website sales, and milestone-based service payments. It keeps the clean trust-first structure of the reference site, while shifting the branding and messaging toward social swaps and creator economy transactions.</p>
+          <div class="hero-cta">
+            <a class="primary-btn" href="#contact">Create protected deal</a>
+            <a class="secondary-btn" href="#features">Explore platform</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="glow"></div>
+          <div class="deal-widget">
+            <div class="input-shell">
+              <label>I am</label>
+              <select class="field" aria-label="Role selection">
+                <option>Buying an Instagram account</option>
+                <option>Selling a YouTube channel</option>
+                <option>Trading a digital product</option>
+                <option>Hiring for a social campaign</option>
+              </select>
+            </div>
+            <div class="input-shell">
+              <label>Asset type</label>
+              <select class="field" aria-label="Asset type selection">
+                <option>Social media account</option>
+                <option>Website or domain</option>
+                <option>Digital service</option>
+                <option>Online community</option>
+              </select>
+            </div>
+            <div class="amount-row">
+              <div class="input-shell">
+                <label>Amount</label>
+                <input class="field" type="number" aria-label="Amount in USD" placeholder="2500" />
+              </div>
+              <a class="primary-btn" style="display:grid;place-items:center" href="#contact">Continue</a>
+            </div>
+          </div>
+          <div class="stat-row" aria-label="Platform highlights">
+            <div class="stat"><strong>24h</strong><span class="muted">Average dispute response</span></div>
+            <div class="stat"><strong>KYC</strong><span class="muted">Identity checks before release</span></div>
+            <div class="stat"><strong>3-step</strong><span class="muted">Simple buyer-seller flow</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="container strip" aria-label="Supported transaction categories">
+        <div class="pill">Instagram, YouTube, X and TikTok accounts</div>
+        <div class="pill">Domains, websites and SaaS projects</div>
+        <div class="pill">Freelance milestones and creator services</div>
+        <div class="pill">Digital communities and premium assets</div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Platform features</span>
+            <h2>Trust signals that help both sides close faster.</h2>
+          </div>
+          <p class="muted">The layout mirrors the source site structure with a stronger modern product feel, better spacing, and clearer conversion-focused content blocks.</p>
+        </div>
+        <div class="grid-3">
+          <article class="feature-card">
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 4v5c0 5-3.5 7.5-7 9-3.5-1.5-7-4-7-9V7l7-4z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <h3>Identity verification</h3>
+            <p class="muted">KYC checks, deal profiling, and risk review help reduce fake seller accounts, chargeback abuse, and transfer fraud.</p>
+          </article>
+          <article class="feature-card">
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M7 4v6M17 4v6M6 13h5M6 17h8"/><rect x="3" y="5" width="18" height="16" rx="2"/></svg>
+            </div>
+            <h3>Conditional release rules</h3>
+            <p class="muted">Funds release only when the agreed handover is verified, whether that is a password reset, ownership transfer, or milestone approval.</p>
+          </article>
+          <article class="feature-card">
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 7H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2Z"/><path d="M16 16h.01M12 16h.01M8 16h.01"/></svg>
+            </div>
+            <h3>Protected payment handling</h3>
+            <p class="muted">Card, transfer, or wallet payments stay protected in escrow until both parties confirm the deal terms are fulfilled.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="metric-band" aria-label="Performance numbers">
+      <div class="container metrics">
+        <div class="metric"><strong>99.9%</strong><span class="muted">Secure transfer uptime target</span></div>
+        <div class="metric"><strong>4 assets</strong><span class="muted">Core digital deal categories</span></div>
+        <div class="metric"><strong>2-party</strong><span class="muted">Balanced release approvals</span></div>
+        <div class="metric"><strong>1 platform</strong><span class="muted">Unified deal tracking dashboard</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="process">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Escrow flow</span>
+            <h2>How SocialSwapEscrow moves a transaction from agreement to payout.</h2>
+          </div>
+          <p class="muted">This keeps the familiar four-step structure from the reference site, but replaces filler copy with platform-specific language.</p>
+        </div>
+        <div class="process">
+          <article class="step-card"><div class="step-num">01</div><h3>Both parties define the deal</h3><p class="muted">Buyer and seller agree on the asset, price, timeline, and verification checkpoints.</p></article>
+          <article class="step-card"><div class="step-num">02</div><h3>Buyer funds escrow</h3><p class="muted">Payment is secured while the platform marks the transaction as protected and in progress.</p></article>
+          <article class="step-card"><div class="step-num">03</div><h3>Seller transfers access</h3><p class="muted">Ownership details, credentials, or deliverables are submitted and reviewed against the deal terms.</p></article>
+          <article class="step-card"><div class="step-num">04</div><h3>Funds are released</h3><p class="muted">Once the handover is approved, SocialSwapEscrow releases payment to the seller.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container service-layout">
+        <div class="service-lead">
+          <div>
+            <span class="eyebrow" style="background:rgba(255,255,255,.14);color:white">Use cases</span>
+            <h2 style="font-family:var(--font-display);font-size:var(--text-2xl);line-height:1;max-width:10ch;margin-top:1rem">Built for online assets that need proof before payout.</h2>
+          </div>
+          <p style="max-width:32ch;color:rgba(255,255,255,.82)">Use this section to present your core markets clearly: creator accounts, websites, services, and communities. It replaces the reference site's generic product cards with sharper niche positioning.</p>
+        </div>
+        <div class="service-list">
+          <article class="service-card"><h3>Social accounts</h3><p class="muted">Safer transfers for Instagram pages, YouTube channels, TikTok profiles, and audience-based assets.</p></article>
+          <article class="service-card"><h3>Websites and domains</h3><p class="muted">Protect both payment and transfer confirmation while digital ownership changes hands.</p></article>
+          <article class="service-card"><h3>Freelance services</h3><p class="muted">Split creator, growth, design, or development work into release milestones.</p></article>
+          <article class="service-card"><h3>Communities and memberships</h3><p class="muted">Handle paid Discord servers, newsletter brands, and premium community acquisitions with less risk.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container cta-panel">
+        <div>
+          <span class="eyebrow">Ready to launch</span>
+          <h2 style="font-family:var(--font-display);font-size:var(--text-2xl);line-height:1;max-width:12ch;margin-top:1rem">A cleaner trust-first clone with your new brand already applied.</h2>
+          <p class="muted" style="margin-top:1rem">You can use this page as a starter landing site and later connect forms, auth, dashboards, or payment APIs on top of the same design direction.</p>
+        </div>
+        <div>
+          <ul class="list" role="list">
+            <li><span class="dot"></span><span>Brand name changed to SocialSwapEscrow throughout the interface.</span></li>
+            <li><span class="dot"></span><span>Hero, features, workflow, and services sections rewritten for social and digital asset escrow.</span></li>
+            <li><span class="dot"></span><span>Responsive layout, dark mode toggle, semantic HTML, and a custom SVG-style logo included.</span></li>
+          </ul>
+          <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.5rem">
+            <a class="primary-btn" href="mailto:hello@socialswapescrow.com">Contact sales</a>
+            <a class="secondary-btn" href="#top">Back to top</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="container footer-grid">
+      <div>
+        <div class="logo" style="margin-bottom:1rem">
+          <span class="logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10H7z"></path><path d="M4 12h3M17 12h3M12 4v3M12 17v3"></path></svg>
+          </span>
+          <span class="logo-text"><strong>SocialSwapEscrow</strong><span>Protected swaps for digital deals</span></span>
+        </div>
+        <p class="muted">Secure escrow-style protection for creator account sales, website transfers, online services, and community acquisitions.</p>
+      </div>
+      <div>
+        <h3 style="margin-bottom:1rem">Navigation</h3>
+        <ul>
+          <li><a href="#top">Home</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#process">How it works</a></li>
+          <li><a href="#services">Use cases</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="margin-bottom:1rem">Contact</h3>
+        <ul>
+          <li><a href="mailto:hello@socialswapescrow.com">hello@socialswapescrow.com</a></li>
+          <li><a href="tel:+15550001234">+1 (555) 000-1234</a></li>
+          <li><span class="muted">Global digital escrow support</span></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      const t=document.querySelector('[data-theme-toggle]');
+      const r=document.documentElement;
+      let d=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+      function render(){
+        r.setAttribute('data-theme',d);
+        if(t){
+          t.setAttribute('aria-label','Switch to '+(d==='dark'?'light':'dark')+' mode');
+          t.innerHTML=d==='dark'
+            ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg>'
+            : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
+        }
+      }
+      render();
+      t && t.addEventListener('click',()=>{d=d==='dark'?'light':'dark';render();});
+    })();
+  </script>
+</body>
+</html>
